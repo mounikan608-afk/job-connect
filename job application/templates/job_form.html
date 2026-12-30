@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+{% block title %}Job Form | JobConnect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="auth-card wide-card">
+        <h2>{{ 'Edit Job Vacancy' if job else 'Post a New Vacancy' }}</h2>
+        <p class="text-muted">Provide accurate details about the job.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Job Title *</label>
+                    <input name="title" class="form-control"
+                           value="{{ job.title if job else '' }}" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Location *</label>
+                    <input name="location" class="form-control"
+                           value="{{ job.location if job else '' }}" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Category</label>
+                    <input name="category" class="form-control"
+                           value="{{ job.category if job else '' }}"
+                           placeholder="IT, Marketing, Finance...">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Job Type</label>
+                    <select name="job_type" class="form-select">
+                        {% for t in ['Full Time', 'Part Time', 'Internship', 'Remote', 'Contract'] %}
+                        <option value="{{ t }}"
+                        {% if job and job.job_type == t %}selected{% endif %}>
+                            {{ t }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Salary</label>
+                    <input name="salary" class="form-control"
+                           value="{{ job.salary if job else '' }}"
+                           placeholder="Example: ₹3–5 LPA">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Company Logo</label>
+                    <input type="file" name="logo"
+                           accept=".png,.jpg,.jpeg" class="form-control">
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Job Description *</label>
+                    <textarea name="description" rows="5"
+                              class="form-control" required>{{ job.description if job else '' }}</textarea>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Requirements</label>
+                    <textarea name="requirements" rows="4"
+                              class="form-control">{{ job.requirements if job else '' }}</textarea>
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-primary">
+                        {{ 'Update Job' if job else 'Publish Job' }}
+                    </button>
+                    <a href="{{ url_for('employer_dashboard') }}"
+                       class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

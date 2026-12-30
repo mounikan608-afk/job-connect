@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+{% block title %}Register | JobConnect{% endblock %}
+
+{% block content %}
+<div class="container auth-container">
+    <div class="auth-card">
+        <h2>Create Your Account</h2>
+        <p class="text-muted">Join JobConnect and explore opportunities.</p>
+
+        <form method="POST">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="name" class="form-control mb-3" required>
+
+            <label class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-control mb-3" required>
+
+            <label class="form-label">Phone Number</label>
+            <input type="text" name="phone" class="form-control mb-3">
+
+            <label class="form-label">Password</label>
+            <input type="password" name="password" minlength="8"
+                   class="form-control mb-3" required>
+
+            <label class="form-label">Register As</label>
+            <select name="role" id="role" class="form-select mb-3" required>
+                <option value="">Choose Account Type</option>
+                <option value="seeker">Job Seeker</option>
+                <option value="employer">Employer / Company</option>
+            </select>
+
+            <div id="companyField" style="display:none">
+                <label class="form-label">Company Name</label>
+                <input type="text" name="company" class="form-control mb-3">
+            </div>
+
+            <button class="btn btn-primary w-100">Create Account</button>
+        </form>
+
+        <p class="text-center mt-3">
+            Already registered?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+    </div>
+</div>
+
+<script>
+document.getElementById("role").addEventListener("change", function() {
+    const field = document.getElementById("companyField");
+    const companyInput = field.querySelector("input");
+
+    field.style.display = this.value === "employer" ? "block" : "none";
+    companyInput.required = this.value === "employer";
+});
+</script>
+{% endblock %}

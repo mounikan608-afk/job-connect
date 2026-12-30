@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2>Admin Dashboard</h2>
+    <p class="text-muted">Manage JobConnect platform activities.</p>
+
+    <div class="row g-3 my-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h2>{{ total_users }}</h2>
+                <p>Total Users</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h2>{{ total_jobs }}</h2>
+                <p>Total Jobs</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h2>{{ total_applications }}</h2>
+                <p>Total Applications</p>
+            </div>
+        </div>
+    </div>
+
+    <h4>Registered Users</h4>
+
+    <div class="table-responsive mb-5">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role }}</td>
+                    <td>
+                        {% if user.role != 'admin' %}
+                        <form method="POST"
+                              action="{{ url_for('admin_delete_user', user_id=user.id) }}"
+                              onsubmit="return confirm('Delete this user?')">
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                        {% else %}
+                        Protected
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h4>All Job Vacancies</h4>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td>{{ job.title }}</td>
+                    <td>{{ job.company }}</td>
+                    <td>{{ job.location }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('admin_delete_job', job_id=job.id) }}"
+                              onsubmit="return confirm('Delete this job?')">
+                            <button class="btn btn-sm btn-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

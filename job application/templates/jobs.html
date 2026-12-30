@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+{% block title %}Find Jobs | JobConnect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold">Find Your Next Opportunity</h2>
+    <p class="text-muted">Search jobs based on your interests and location.</p>
+
+    <form method="GET" class="filter-box row g-3 mt-3">
+        <div class="col-md-3">
+            <input class="form-control" name="keyword"
+                   value="{{ keyword }}" placeholder="Job title or company">
+        </div>
+        <div class="col-md-3">
+            <input class="form-control" name="location"
+                   value="{{ location }}" placeholder="Location">
+        </div>
+        <div class="col-md-3">
+            <input class="form-control" name="category"
+                   value="{{ category }}" placeholder="Category">
+        </div>
+        <div class="col-md-2">
+            <select name="job_type" class="form-select">
+                <option value="">All Types</option>
+                {% for t in ['Full Time', 'Part Time', 'Internship', 'Remote', 'Contract'] %}
+                <option value="{{ t }}" {% if job_type == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-1">
+            <button class="btn btn-primary w-100">Go</button>
+        </div>
+    </form>
+
+    <h5 class="mt-5 mb-3">{{ jobs|length }} Job(s) Found</h5>
+
+    <div class="row g-3">
+        {% for job in jobs %}
+        <div class="col-12">
+            <div class="job-list-card">
+                <div class="company-logo">
+                    {% if job.logo %}
+                        <img src="{{ url_for('static', filename='uploads/' + job.logo) }}" alt="Logo">
+                    {% else %}
+                        💼
+                    {% endif %}
+                </div>
+
+                <div class="flex-grow-1">
+                    <h5>{{ job.title }}</h5>
+                    <p class="mb-1">{{ job.company }}</p>
+                    <small class="text-muted">
+                        📍 {{ job.location }} |
+                        💰 {{ job.salary or 'Not specified' }}
+                    </small>
+                    <div class="mt-2">
+                        <span class="job-type">{{ job.job_type }}</span>
+                        <span class="job-type">{{ job.category }}</span>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('job_detail', job_id=job.id) }}"
+                   class="btn btn-primary">View Job</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="empty-state">
+                <h4>No jobs found</h4>
+                <p>Try changing your search filters.</p>
+                <a href="{{ url_for('jobs') }}" class="btn btn-outline-primary">Clear Filters</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+{% block title %}Applicants | JobConnect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2>Applicants for {{ job.title }}</h2>
+    <p class="text-muted">{{ job.company }} · {{ job.location }}</p>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Applicant</th>
+                    <th>Email</th>
+                    <th>Resume</th>
+                    <th>Cover Letter</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in applications %}
+                <tr>
+                    <td>{{ a.applicant.name }}</td>
+                    <td>{{ a.applicant.email }}</td>
+                    <td>
+                        {% if a.resume %}
+                        <a href="{{ url_for('static', filename='uploads/' + a.resume) }}"
+                           target="_blank">View Resume</a>
+                        {% else %}
+                        Not uploaded
+                        {% endif %}
+                    </td>
+                    <td>{{ a.cover_letter or '-' }}</td>
+                    <td>{{ a.status }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('update_application_status', application_id=a.id) }}">
+                            <select name="status" class="form-select form-select-sm mb-2">
+                                {% for s in ['Pending', 'Shortlisted', 'Accepted', 'Rejected'] %}
+                                <option value="{{ s }}" {% if a.status == s %}selected{% endif %}>
+                                    {{ s }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn btn-sm btn-primary">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No applicants yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
